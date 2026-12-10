@@ -1,0 +1,18 @@
+{
+  "itemGroup.enchantslate.slates": "附魔石板",
+
+  "item.enchantslate.ocean_slate": "海洋石板",
+  "item.enchantslate.utility_slate": "功能石板",
+  "item.enchantslate.projectile_slate": "弹射石板",
+  "item.enchantslate.impact_slate": "冲击石板",
+  "item.enchantslate.stability_slate": "稳定石板",
+  "item.enchantslate.sharpness_slate": "锋锐石板",
+  "item.enchantslate.exorcism_slate": "驱邪石板",
+  "item.enchantslate.agility_slate": "敏捷石板",
+  "item.enchantslate.fire_slate": "火焰石板",
+  "item.enchantslate.looting_slate": "掠夺石板",
+
+  "tooltip.enchantslate.allowed": "附魔台可获得的附魔：",
+  "tooltip.enchantslate.usage": "在附魔台附魔后，可像附魔书一样在铁砧中使用。",
+  "tooltip.enchantslate.enchanted": "已附魔——在铁砧中对装备使用。"
+}

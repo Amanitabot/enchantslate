@@ -1,0 +1,34 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_gold_ingot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:gold_ingot"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_gold_ingot"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "enchantslate:ocean_slate",
+      "enchantslate:utility_slate",
+      "enchantslate:projectile_slate",
+      "enchantslate:impact_slate",
+      "enchantslate:stability_slate",
+      "enchantslate:sharpness_slate",
+      "enchantslate:exorcism_slate",
+      "enchantslate:agility_slate",
+      "enchantslate:fire_slate",
+      "enchantslate:looting_slate"
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "itemGroup.enchantslate.slates": "Enchant Slates",
+
+  "item.enchantslate.ocean_slate": "Ocean Slate",
+  "item.enchantslate.utility_slate": "Utility Slate",
+  "item.enchantslate.projectile_slate": "Projectile Slate",
+  "item.enchantslate.impact_slate": "Impact Slate",
+  "item.enchantslate.stability_slate": "Stability Slate",
+  "item.enchantslate.sharpness_slate": "Sharpness Slate",
+  "item.enchantslate.exorcism_slate": "Exorcism Slate",
+  "item.enchantslate.agility_slate": "Agility Slate",
+  "item.enchantslate.fire_slate": "Fire Slate",
+  "item.enchantslate.looting_slate": "Looting Slate",
+
+  "tooltip.enchantslate.allowed": "Enchanting table enchantments:",
+  "tooltip.enchantslate.usage": "Enchant at a table, then apply in an anvil like a book.",
+  "tooltip.enchantslate.enchanted": "Enchanted — use in an anvil on a piece of equipment."
+}
