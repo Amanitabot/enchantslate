@@ -14,6 +14,7 @@ to apply those enchantments to equipment.
 - 附魔后的石板存入 `stored_enchantments`，在铁砧中放在右侧，像附魔书一样给左侧装备附魔，石板会被消耗。
 - 目前清单实际是 **10 种**（原文写 11 种但只列出 10 种），已全部实现；第 11 种未擅自添加。
 - 长矛附魔“突进”在 1.21.1 不存在，已按要求留到 1.26 版本再加。
+- 修复了摔落保护、弹射物保护在 30 级附魔台出现率过低的问题：不再使用原版 `max_cost` 上限过滤，改为按最低等级花费选择。
 - 代码部分使用 MIT；贴图、模型、语言文件等资源部分保留所有权利（ARR）。
 - 你绘制的 10 张石板贴图已放入 `src/main/resources/assets/enchantslate/textures/item/`；海洋、功能、掠夺为动画贴图，旁边带对应 `.mcmeta`。
 
@@ -54,6 +55,15 @@ Luck of the Sea, and the other treasure entries in the pools), even though vanil
 A slate keeps the enchantments in `minecraft:stored_enchantments`, like an enchanted book.
 Once enchanted it cannot be enchanted at a table again.
 
+### Why low-level protection enchantments no longer disappear
+
+Vanilla filters candidates by each enchantment's `max_cost`. At a level-30 table the effective
+level is above 30, so **Feather Falling IV (max cost 29)** and **Projectile Protection IV
+(max cost 27)** were excluded from their slate pools almost every time. The slate selector
+now ignores that upper bound and uses the highest level whose **minimum** cost is affordable.
+This keeps every allowed enchantment in the pool. The GameTest suite checks that both appear
+at cost 30.
+
 ### Anvil
 
 Put the equipment in the left slot and an enchanted slate in the right slot. The slate is
@@ -88,7 +98,7 @@ gradlew.bat runGameTestServer
 ```
 
 The GameTest suite (`SlateGameTests`) covers item/recipe registration, pool filtering,
-stored-enchantment filtering, and the anvil rules.
+stored-enchantment filtering, the low-max-cost protection fix, and the anvil rules.
 
 ## Textures
 

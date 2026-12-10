@@ -177,6 +177,31 @@ public final class SlateGameTests {
     }
 
     @GameTest(templateNamespace = EnchantSlate.MODID, template = "empty")
+    public static void lowMaxCostProtectionEnchantmentsAppear(GameTestHelper helper) {
+        RandomSource random = RandomSource.create(1234567L);
+        int featherFalling = 0;
+        int projectileProtection = 0;
+
+        for (int i = 0; i < 500; i++) {
+            List<EnchantmentInstance> utility = SlateEnchanting.selectForSlate(
+                    random, EnchantSlate.slateStack(SlateType.UTILITY), 30, helper.getLevel().registryAccess());
+            List<EnchantmentInstance> projectile = SlateEnchanting.selectForSlate(
+                    random, EnchantSlate.slateStack(SlateType.PROJECTILE), 30, helper.getLevel().registryAccess());
+
+            if (utility.stream().anyMatch(instance -> instance.enchantment.is(Enchantments.FEATHER_FALLING))) {
+                featherFalling++;
+            }
+            if (projectile.stream().anyMatch(instance -> instance.enchantment.is(Enchantments.PROJECTILE_PROTECTION))) {
+                projectileProtection++;
+            }
+        }
+
+        helper.assertTrue(featherFalling > 0, "Feather Falling never appeared");
+        helper.assertTrue(projectileProtection > 0, "Projectile Protection never appeared");
+        helper.succeed();
+    }
+
+    @GameTest(templateNamespace = EnchantSlate.MODID, template = "empty")
     public static void oceanSlateRecipeMatchesLivingCoral(GameTestHelper helper) {
         List<ItemStack> grid = new ArrayList<>(9);
         grid.add(new ItemStack(Items.TUBE_CORAL_BLOCK));
