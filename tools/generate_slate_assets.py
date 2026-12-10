@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Amanitabot
+# SPDX-License-Identifier: MIT
 """Generate the repetitive slate resources.
 
 Run from the project root:

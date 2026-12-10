@@ -14,6 +14,7 @@ to apply those enchantments to equipment.
 - 附魔后的石板存入 `stored_enchantments`，在铁砧中放在右侧，像附魔书一样给左侧装备附魔，石板会被消耗。
 - 目前清单实际是 **10 种**（原文写 11 种但只列出 10 种），已全部实现；第 11 种未擅自添加。
 - 长矛附魔“突进”在 1.21.1 不存在，已按要求留到 1.26 版本再加。
+- 代码部分使用 MIT；贴图、模型、语言文件等资源部分保留所有权利（ARR）。
 - 你绘制的 10 张石板贴图已放入 `src/main/resources/assets/enchantslate/textures/item/`；海洋、功能、掠夺为动画贴图，旁边带对应 `.mcmeta`。
 
 ## Gameplay
@@ -124,7 +125,7 @@ Adding an eleventh is intentionally small:
 
 1. Add an enum entry in `SlateType` with its item id and allowed enchantment keys.
 2. Add its base material to `tools/generate_slate_assets.py`, run the script, and draw its
-   blank texture.
+   texture.
 3. Add its Chinese/English name to the two language files.
 
 For 1.26, add the spear enchantment to the `AGILITY` pool (and the corresponding
@@ -144,11 +145,29 @@ src/main/java/io/github/amanitabot/enchantslate/
   SlateGameTests.java
 src/main/resources/
   enchantslate.mixins.json
-  assets/enchantslate/...   models, lang, blank textures
+  assets/enchantslate/...   models, lang, textures
   data/enchantslate/...     recipes, coral tag, recipe advancement, test structure
 src/main/templates/META-INF/neoforge.mods.toml
 tools/generate_slate_assets.py
 ```
+
+## License / 许可
+
+Enchant Slates is split-licensed:
+
+- **Source code, build scripts, tools, mixin configuration, and functional data
+  (recipes/tags/advancements/test structure): MIT.** See [LICENSE](LICENSE).
+- **Art and assets: All Rights Reserved.** This includes everything under
+  `src/main/resources/assets/` (textures, texture metadata, models, language
+  files), `dist/textures-preview.png`, and any project icon, banner, screenshot,
+  or promotional image. See [LICENSE-ASSETS](LICENSE-ASSETS).
+
+A combined explanation is in [LICENSING.md](LICENSING.md). The NeoForge MDK
+template files remain under [TEMPLATE_LICENSE.txt](TEMPLATE_LICENSE.txt).
+
+If you publish on Modrinth/CurseForge, use their **Custom License** option and
+link to `LICENSING.md` when possible. Do not label the whole project as MIT:
+that would incorrectly cover the textures and other assets.
 
 ## Notes
 
@@ -156,4 +175,5 @@ tools/generate_slate_assets.py
 - Mod id: `enchantslate`; package: `io.github.amanitabot.enchantslate`.
 - Mixin is used only for the enchanting-table selection. The anvil uses NeoForge's
   `AnvilUpdateEvent` and needs no mixin.
-- Textures are placeholders; see above.
+- The ten hand-drawn textures are installed; Ocean, Utility, and Looting are
+  animated. See the Textures section above.

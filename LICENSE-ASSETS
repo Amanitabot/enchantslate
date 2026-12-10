@@ -1,0 +1,21 @@
+All Rights Reserved
+
+Copyright (c) 2026 Amanitabot
+
+This license applies to the art and asset files of Enchant Slates, including:
+
+- everything under src/main/resources/assets/ (item textures, animated texture
+  metadata, item models, and language files);
+- dist/textures-preview.png;
+- any project icon, banner, screenshot, or promotional image made for the mod.
+
+No permission is granted to copy, modify, distribute, sublicense, or use these
+assets in other works without prior written permission from the copyright
+holder.
+
+The source code, Gradle build scripts, tools, mixin configuration, and
+functional data (recipes, tags, advancements, and the test structure) are
+licensed separately under the MIT License. See LICENSE.
+
+The NeoForge MDK template files remain under their original license; see
+TEMPLATE_LICENSE.txt.

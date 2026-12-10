@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2026 Amanitabot
+ * SPDX-License-Identifier: MIT
+ */
 package io.github.amanitabot.enchantslate;
 
 import java.util.List;
