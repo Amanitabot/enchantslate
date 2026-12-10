@@ -20,6 +20,7 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.enchantment.Enchantable;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
@@ -45,10 +46,11 @@ public class EnchantSlate {
             SLATES.put(type, ITEMS.registerItem(
                     type.itemId(),
                     properties -> new SlateItem(type, properties),
-                    new Item.Properties()
+                    () -> new Item.Properties()
                             .stacksTo(1)
                             .rarity(Rarity.UNCOMMON)
-                            .component(DataComponents.STORED_ENCHANTMENTS, ItemEnchantments.EMPTY)));
+                            .component(DataComponents.STORED_ENCHANTMENTS, ItemEnchantments.EMPTY)
+                            .component(DataComponents.ENCHANTABLE, new Enchantable(SlateItem.ENCHANTABILITY))));
         }
     }
 

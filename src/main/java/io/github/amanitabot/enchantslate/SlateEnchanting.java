@@ -32,7 +32,7 @@ public final class SlateEnchanting {
         }
 
         List<Holder<Enchantment>> candidates = slate.getType().enchantments().stream()
-                .map(key -> (Holder<Enchantment>) registryAccess.registryOrThrow(Registries.ENCHANTMENT).getHolderOrThrow(key))
+                .map(key -> (Holder<Enchantment>) registryAccess.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(key))
                 .toList();
 
         List<EnchantmentInstance> result = EnchantmentHelper.selectEnchantment(random, stack, cost, candidates.stream());

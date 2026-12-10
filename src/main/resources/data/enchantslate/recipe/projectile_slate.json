@@ -3,21 +3,11 @@
   "category": "misc",
   "group": "enchantslate_slates",
   "ingredients": [
-    {
-      "item": "minecraft:smooth_stone"
-    },
-    {
-      "item": "minecraft:gold_ingot"
-    },
-    {
-      "item": "minecraft:gold_ingot"
-    },
-    {
-      "item": "minecraft:gold_ingot"
-    },
-    {
-      "item": "minecraft:lapis_lazuli"
-    }
+    "minecraft:smooth_stone",
+    "minecraft:gold_ingot",
+    "minecraft:gold_ingot",
+    "minecraft:gold_ingot",
+    "minecraft:lapis_lazuli"
   ],
   "result": {
     "count": 1,

@@ -5,6 +5,7 @@
 package io.github.amanitabot.enchantslate;
 
 import java.util.List;
+import java.util.function.Consumer;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
@@ -17,6 +18,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
@@ -47,19 +49,6 @@ public class SlateItem extends Item {
     }
 
     @Override
-    public boolean isEnchantable(ItemStack stack) {
-        // Only an empty slate may be placed in an enchanting table. Once it carries stored
-        // enchantments it must go to an anvil instead of being enchanted again.
-        return stack.getCount() == 1 && getStoredEnchantments(stack).isEmpty();
-    }
-
-    @SuppressWarnings("deprecation")
-    @Override
-    public int getEnchantmentValue() {
-        return ENCHANTABILITY;
-    }
-
-    @Override
     public boolean isPrimaryItemFor(ItemStack stack, Holder<Enchantment> enchantment) {
         return allows(enchantment);
     }
@@ -74,11 +63,13 @@ public class SlateItem extends Item {
         ItemStack result = stack.copyWithCount(1);
         ItemEnchantments.Mutable mutable = new ItemEnchantments.Mutable(getStoredEnchantments(result));
         for (EnchantmentInstance instance : enchantments) {
-            if (allows(instance.enchantment)) {
-                mutable.upgrade(instance.enchantment, instance.level);
+            if (allows(instance.enchantment())) {
+                mutable.upgrade(instance.enchantment(), instance.level());
             }
         }
         result.set(DataComponents.STORED_ENCHANTMENTS, mutable.toImmutable());
+        // A slate is single-use: remove the enchantable component after it has been enchanted.
+        result.remove(DataComponents.ENCHANTABLE);
         return result;
     }
 
@@ -88,11 +79,13 @@ public class SlateItem extends Item {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltipComponents, TooltipFlag tooltipFlag) {
+    @SuppressWarnings("deprecation")
+    public void appendHoverText(ItemStack stack, Item.TooltipContext context, TooltipDisplay display,
+            Consumer<Component> builder, TooltipFlag tooltipFlag) {
         HolderLookup.Provider registries = context.registries();
         if (registries != null) {
             HolderLookup.RegistryLookup<Enchantment> lookup = registries.lookupOrThrow(Registries.ENCHANTMENT);
-            tooltipComponents.add(Component.translatable("tooltip.enchantslate.allowed")
+            builder.accept(Component.translatable("tooltip.enchantslate.allowed")
                     .withStyle(ChatFormatting.GRAY));
 
             MutableComponent line = Component.empty();
@@ -100,28 +93,28 @@ public class SlateItem extends Item {
             for (ResourceKey<Enchantment> key : this.type.enchantments()) {
                 Component name = lookup.get(key)
                         .map(holder -> holder.value().description())
-                        .orElseGet(() -> Component.literal(key.location().toString()));
+                        .orElseGet(() -> Component.literal(key.identifier().toString()));
                 if (count > 0) {
                     line.append(Component.literal(" / "));
                 }
                 line.append(name.copy().withStyle(ChatFormatting.GRAY));
                 count++;
                 if (count == 3) {
-                    tooltipComponents.add(line);
+                    builder.accept(line);
                     line = Component.empty();
                     count = 0;
                 }
             }
             if (count > 0) {
-                tooltipComponents.add(line);
+                builder.accept(line);
             }
         }
 
         if (getStoredEnchantments(stack).isEmpty()) {
-            tooltipComponents.add(Component.translatable("tooltip.enchantslate.usage")
+            builder.accept(Component.translatable("tooltip.enchantslate.usage")
                     .withStyle(ChatFormatting.DARK_GRAY));
         } else {
-            tooltipComponents.add(Component.translatable("tooltip.enchantslate.enchanted")
+            builder.accept(Component.translatable("tooltip.enchantslate.enchanted")
                     .withStyle(ChatFormatting.DARK_GRAY));
         }
     }
@@ -134,7 +127,7 @@ public class SlateItem extends Item {
         ItemStack result = stack.copyWithCount(1);
         ItemEnchantments.Mutable mutable = new ItemEnchantments.Mutable(getStoredEnchantments(result));
         for (EnchantmentInstance instance : enchantments) {
-            mutable.set(instance.enchantment, instance.level);
+            mutable.set(instance.enchantment(), instance.level());
         }
         result.set(DataComponents.STORED_ENCHANTMENTS, mutable.toImmutable());
         return result;

@@ -44,10 +44,9 @@ def write_json(path: Path, value: object) -> None:
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def ingredient(value: str) -> dict[str, str]:
-    if value.startswith("#"):
-        return {"tag": value[1:]}
-    return {"item": value}
+def ingredient(value: str) -> str:
+    # 26.1's Ingredient codec uses strings: "minecraft:item" or "#namespace:tag".
+    return value
 
 
 def _nbt_string(value: str) -> bytes:
@@ -98,6 +97,15 @@ def main() -> None:
                 "textures": {"layer0": f"{MODID}:item/{item_id}"},
             },
         )
+        write_json(
+            ASSETS / "items" / f"{item_id}.json",
+            {
+                "model": {
+                    "type": "minecraft:model",
+                    "model": f"{MODID}:item/{item_id}",
+                }
+            },
+        )
 
         write_json(
             DATA / "recipe" / f"{item_id}.json",
@@ -107,10 +115,10 @@ def main() -> None:
                 "group": "enchantslate_slates",
                 "ingredients": [
                     ingredient(material),
-                    {"item": "minecraft:gold_ingot"},
-                    {"item": "minecraft:gold_ingot"},
-                    {"item": "minecraft:gold_ingot"},
-                    {"item": "minecraft:lapis_lazuli"},
+                    "minecraft:gold_ingot",
+                    "minecraft:gold_ingot",
+                    "minecraft:gold_ingot",
+                    "minecraft:lapis_lazuli",
                 ],
                 "result": {"count": 1, "id": f"{MODID}:{item_id}"},
             },

@@ -3,21 +3,11 @@
   "category": "misc",
   "group": "enchantslate_slates",
   "ingredients": [
-    {
-      "tag": "enchantslate:living_coral_blocks"
-    },
-    {
-      "item": "minecraft:gold_ingot"
-    },
-    {
-      "item": "minecraft:gold_ingot"
-    },
-    {
-      "item": "minecraft:gold_ingot"
-    },
-    {
-      "item": "minecraft:lapis_lazuli"
-    }
+    "#enchantslate:living_coral_blocks",
+    "minecraft:gold_ingot",
+    "minecraft:gold_ingot",
+    "minecraft:gold_ingot",
+    "minecraft:lapis_lazuli"
   ],
   "result": {
     "count": 1,

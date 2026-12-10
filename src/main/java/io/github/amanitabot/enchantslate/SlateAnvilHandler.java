@@ -126,7 +126,7 @@ public final class SlateAnvilHandler {
         EnchantmentHelper.setEnchantments(output, enchantments.toImmutable());
 
         event.setOutput(output);
-        event.setCost(Math.max(1L, Math.min(cost, MAX_COST)));
+        event.setXpCost((int) Math.max(1L, Math.min(cost, MAX_COST)));
         event.setMaterialCost(1);
     }
 }

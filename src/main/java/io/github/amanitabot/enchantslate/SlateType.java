@@ -14,8 +14,8 @@ import net.minecraft.world.item.enchantment.Enchantments;
  * The ten slate types and the only enchantments each one may receive at an enchanting table.
  *
  * <p>The order of this enum is also the order used by the creative tab and by the recipe
- * advancement. Keeping the data in one place makes adding another slate (for example the
- * 1.26 spear enchantment {@code lunge}) a one-line change.</p>
+ * advancement. Minecraft 26.1's spear enchantment {@code lunge} is part of the agility
+ * pool.</p>
  */
 public enum SlateType {
     OCEAN("ocean", List.of(
@@ -51,7 +51,7 @@ public enum SlateType {
             Enchantments.CHANNELING)),
     AGILITY("agility", List.of(
             Enchantments.EFFICIENCY,
-            // Enchantments.LUNGE is intentionally absent: it does not exist in 1.21.1.
+            Enchantments.LUNGE,
             Enchantments.RIPTIDE,
             Enchantments.QUICK_CHARGE)),
     FIRE("fire", List.of(

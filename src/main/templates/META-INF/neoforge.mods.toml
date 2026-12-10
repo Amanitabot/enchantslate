@@ -46,11 +46,13 @@ authors="Private"
 
 # The description text for the mod (multi line!) (#mandatory)
 description='''
-Adds ten craftable enchantment slates. Each slate can only receive a small, themed set of
-enchantments at an enchanting table, and the enchanted slate is then used in an anvil like
-an enchanted book to apply those enchantments to equipment.
+Adds ten craftable enchantment slates for Minecraft 26.1. Each slate can only receive a
+small, themed set of enchantments at an enchanting table, and the enchanted slate is then
+used in an anvil like an enchanted book to apply those enchantments to equipment. The
+Agility slate includes the 26.1 Lunge enchantment.
 
 石板可在附魔台获得限定种类的附魔，随后像附魔书一样在铁砧中给装备附魔。
+敏捷石板已加入 26.1 的长矛附魔“突进”。
 '''
 
 # The [[mixins]] block allows you to declare your mixin config to FML so that it gets loaded.

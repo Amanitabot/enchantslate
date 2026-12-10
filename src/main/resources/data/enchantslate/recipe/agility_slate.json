@@ -3,21 +3,11 @@
   "category": "misc",
   "group": "enchantslate_slates",
   "ingredients": [
-    {
-      "item": "minecraft:diorite"
-    },
-    {
-      "item": "minecraft:gold_ingot"
-    },
-    {
-      "item": "minecraft:gold_ingot"
-    },
-    {
-      "item": "minecraft:gold_ingot"
-    },
-    {
-      "item": "minecraft:lapis_lazuli"
-    }
+    "minecraft:diorite",
+    "minecraft:gold_ingot",
+    "minecraft:gold_ingot",
+    "minecraft:gold_ingot",
+    "minecraft:lapis_lazuli"
   ],
   "result": {
     "count": 1,
