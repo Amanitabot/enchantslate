@@ -3,6 +3,8 @@
 A personal NeoForge mod for **Minecraft 26.1.2** built against **NeoForge 26.1.2.130**
 and **Java 25**.
 
+![Enchant Slates icon](dist/enchant_slate_icon.png)
+
 Craft a themed slate, enchant it at an enchanting table (each slate can only roll its own
 small pool of enchantments), then use the enchanted slate in an anvil like an enchanted book
 to apply those enchantments to equipment.
@@ -77,7 +79,7 @@ consumed and its enchantments are applied with normal book rules:
 
 ## Install
 
-Put `dist/enchantslate-1.0.0+26.1.jar` into the `mods` folder of a **Minecraft 26.1.x**
+Put `dist/enchantslate-1.0.1+26.1.jar` into the `mods` folder of a **Minecraft 26.1.x**
 instance running **NeoForge 26.1.2.130** or newer 26.1.x.
 
 ## Building
@@ -88,7 +90,7 @@ Requirements: **JDK 25**. The Gradle wrapper downloads everything else.
 gradlew.bat build
 ```
 
-The mod jar is written to `build/libs/enchantslate-1.0.0+26.1.jar`.
+The mod jar is written to `build/libs/enchantslate-1.0.1+26.1.jar`.
 
 Useful development tasks:
 
@@ -99,7 +101,7 @@ gradlew.bat runServer
 
 The 26.1 port was smoke-tested on a dedicated server: 1525 recipes loaded, the enchanting
 menu mixin applied, and runtime checks verified the Lunge pool, stored enchantments, and
-anvil application.
+anvil application. See [CHANGELOG.md](CHANGELOG.md) for release notes.
 
 ## Textures
 
@@ -125,10 +127,11 @@ strips with matching `.png.mcmeta` files:
 ![Installed slate textures](dist/textures-preview.png)
 
 Minecraft's animation parser requires integer frame times of at least 1 tick. Ocean uses
-25 ticks for frame 0 and 5 ticks for the remaining frames. The original utility and looting
-metadata used `"time": 0.5`; those values were normalized to `1`, because `0.5` makes the
-resource reload fail with `Invalid frame time`. `interpolate` and the frame indices are
-preserved.
+25 ticks for frame 0 and 5 ticks for the remaining frames. Utility now holds frame 0 for
+35 ticks, and Looting holds frame 0 for 34 ticks; their remaining frames are one tick each.
+The original utility and looting metadata used `"time": 0.5`; those values were normalized
+to `1`, because `0.5` makes the resource reload fail with `Invalid frame time`.
+`interpolate` and the frame indices are preserved.
 
 Running `tools/generate_slate_assets.py` will not overwrite existing textures.
 
