@@ -79,7 +79,7 @@ consumed and its enchantments are applied with normal book rules:
 
 ## Install
 
-Put `dist/enchantslate-1.0.1+26.1.jar` into the `mods` folder of a **Minecraft 26.1.x**
+Put `dist/enchantslate-1.1.0+26.1.jar` into the `mods` folder of a **Minecraft 26.1.x**
 instance running **NeoForge 26.1.2.130** or newer 26.1.x.
 
 ## Building
@@ -90,7 +90,7 @@ Requirements: **JDK 25**. The Gradle wrapper downloads everything else.
 gradlew.bat build
 ```
 
-The mod jar is written to `build/libs/enchantslate-1.0.1+26.1.jar`.
+The mod jar is written to `build/libs/enchantslate-1.1.0+26.1.jar`.
 
 Useful development tasks:
 
