@@ -2,6 +2,8 @@
 
 A personal NeoForge mod for **Minecraft 1.21.1** built against **NeoForge 21.1.266**.
 
+![Enchant Slates icon](dist/enchant_slate_icon.png)
+
 Craft a themed slate, enchant it at an enchanting table (each slate can only roll its own
 small pool of enchantments), then use the enchanted slate in an anvil like an enchanted book
 to apply those enchantments to equipment.
@@ -76,8 +78,9 @@ consumed and its enchantments are applied with normal book rules:
 
 ## Install
 
-Put `dist/enchantslate-1.0.0.jar` into the `mods` folder of a Minecraft 1.21.1 instance
-running NeoForge 21.1.266 (or newer 21.1.x).
+Put `dist/enchantslate-1.1.0.jar` into the `mods` folder of a Minecraft 1.21.1 instance
+running NeoForge 21.1.266 (or newer 21.1.x). See [CHANGELOG.md](CHANGELOG.md) for release
+notes.
 
 ## Building
 
@@ -87,7 +90,7 @@ Requirements: JDK 21. The Gradle wrapper downloads everything else.
 gradlew.bat build
 ```
 
-The mod jar is written to `build/libs/enchantslate-1.0.0.jar`.
+The mod jar is written to `build/libs/enchantslate-1.1.0.jar`.
 
 Useful development tasks:
 
@@ -121,10 +124,11 @@ strips with matching `.png.mcmeta` files:
 ![Installed slate textures](dist/textures-preview.png)
 
 Minecraft 1.21.1's animation parser requires integer frame times of at least 1 tick.
-Ocean uses 25 ticks for frame 0 and 5 ticks for the remaining frames. The original utility
-and looting metadata used `"time": 0.5`; those values were normalized to `1`, because `0.5`
-makes the resource reload fail with `Invalid frame time`. `interpolate` and the frame indices
-are preserved.
+Ocean uses 25 ticks for frame 0 and 5 ticks for the remaining frames. Utility now holds frame
+0 for 35 ticks, and Looting holds frame 0 for 34 ticks; their remaining frames are one tick
+each. The original utility and looting metadata used `"time": 0.5`; those values were
+normalized to `1`, because `0.5` makes the resource reload fail with `Invalid frame time`.
+`interpolate` and the frame indices are preserved.
 
 Running `tools/generate_slate_assets.py` will not overwrite existing textures.
 
